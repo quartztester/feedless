@@ -31,4 +31,4 @@ You need [docker-compose](https://docs.docker.com/compose/install/) or [podman-c
 
 ## License
 
-Feedless is released under non-competitive FSL license, that falls back to Open Source Apache 2 after two years ([FSL-1.0-Apache-2.0](https://fsl.software/)).
+Feedless is released under AGPL-3.0 — see [LICENSE](./LICENSE).
