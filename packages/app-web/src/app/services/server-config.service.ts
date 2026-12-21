@@ -46,7 +46,7 @@ export class ServerConfigService {
 
   async fetchConfig(): Promise<VerticalAppConfig> {
     try {
-      const config = await firstValueFrom(this.httpClient.get<VerticalAppConfig>('/config.json'));
+      const config = await firstValueFrom(this.httpClient.get<VerticalAppConfig>('./config.json'));
 
       this.apiUrl = config.apiUrl;
 
