@@ -10,7 +10,7 @@ repositories {
   mavenCentral()
 }
 
-kotlin { jvmToolchain(21) }
+kotlin { jvmToolchain(17) }
 
 dependencies {
   // api: consumers resolve the versionless Spring artifacts below

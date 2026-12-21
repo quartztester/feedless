@@ -79,6 +79,18 @@ val buildDockerAioChromium = tasks.register("buildDockerAioChromium", Exec::clas
 }
 
 subprojects {
+  // Single toolchain floor (JDK 17) so the bootJar runs on Debian 12's default JRE
+  plugins.withId("org.jetbrains.kotlin.jvm") {
+    extensions.configure<org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension> {
+      jvmToolchain(17)
+    }
+  }
+  plugins.withId("java") {
+    extensions.configure<JavaPluginExtension> {
+      toolchain.languageVersion.set(JavaLanguageVersion.of(17))
+    }
+  }
+
   tasks.register("lintDockerImage", Exec::class) {
     commandLine(
       "sh",

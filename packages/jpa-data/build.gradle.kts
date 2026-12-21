@@ -11,7 +11,7 @@ repositories {
 //  gradlePluginPortal()
 }
 
-kotlin { jvmToolchain(21) }
+kotlin { jvmToolchain(17) }
 
 dependencies {
   implementation(platform(libs.spring.boot.bom))
