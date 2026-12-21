@@ -179,6 +179,10 @@ class SecurityConfig {
       "/attachment/**",
       "/cli/**",
     )
+    // Single-origin deployments serve the Angular SPA from ./static next to
+    // the jar; the shell, its bundles and the runtime config are public —
+    // all data still flows through /graphql and /api/** with their own auth.
+    urls.addAll(listOf("/", "/index.html", "/config.json", "/favicon.ico", "/manifest.webmanifest", "/ngsw.json", "/*.js", "/*.css", "/assets/**"))
     if (environment.acceptsProfiles(Profiles.of(AppProfiles.oauth))) {
       urls.add("/login/oauth2/**")
     }
