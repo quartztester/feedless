@@ -47,7 +47,7 @@ class PageInspectionService {
   fun fromDocument(document: Document): PageInspection {
     val pageLocale: Locale? = document.select("html[lang]")
       .map {
-        runCatching { Locale.of(it.attr("lang").split("_", "-")[0]) }
+        runCatching { Locale.forLanguageTag(it.attr("lang").split("_", "-")[0]) }
           .getOrNull()
       }
       .firstOrNull()
