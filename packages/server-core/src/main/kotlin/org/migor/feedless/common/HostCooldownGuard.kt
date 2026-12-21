@@ -24,7 +24,7 @@ class HostCooldownGuard(private val hostCooldown: HostCooldown?) {
     val state = hostCooldown?.find(host) ?: return
     hostsWithRow.add(host)
     val remaining = Duration.between(LocalDateTime.now(), state.blockedUntil)
-    if (remaining.isPositive) {
+    if (remaining > java.time.Duration.ZERO) {
       throw HostOverloadingException("host $host cooling down until ${state.blockedUntil}", remaining)
     }
   }

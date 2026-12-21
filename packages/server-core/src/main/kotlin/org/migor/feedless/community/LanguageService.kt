@@ -30,7 +30,7 @@ class LanguageService {
   }
 
   suspend fun bestLocale(text: String): Locale {
-    return Locale.of(bestLanguage(text).lang)
+    return Locale.forLanguageTag(bestLanguage(text).lang)
   }
 
 }
