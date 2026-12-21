@@ -24,7 +24,7 @@ import org.springframework.web.bind.annotation.RequestHeader
  * Controller for handling Stripe webhook events
  */
 @Controller
-@Profile("${AppProfiles.plan} & ${AppLayer.api}")
+@Profile("${AppProfiles.plan} & ${AppProfiles.order} & ${AppLayer.api}")
 class StripeWebhookController {
 
   private val log = LoggerFactory.getLogger(StripeWebhookController::class.simpleName)

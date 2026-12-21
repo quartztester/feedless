@@ -44,7 +44,7 @@ import org.migor.feedless.generated.types.Order as OrderDto
 import org.migor.feedless.generated.types.Product as ProductDto
 
 @DgsComponent
-@Profile("${AppProfiles.plan} & ${AppLayer.api}")
+@Profile("${AppProfiles.plan} & ${AppProfiles.order} & ${AppLayer.api}")
 class OrderResolver(
   private var orderUseCase: OrderUseCase,
   private val productUseCase: ProductUseCase,
