@@ -11,7 +11,7 @@ repositories {
   mavenCentral()
 }
 
-kotlin { jvmToolchain(21) }
+kotlin { jvmToolchain(17) }
 
 //sourceSets.getByName("main") {
 ////  java.srcDir("src/main/java")
