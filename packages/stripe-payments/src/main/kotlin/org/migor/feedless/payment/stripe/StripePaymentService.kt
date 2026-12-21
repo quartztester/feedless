@@ -28,7 +28,7 @@ import java.util.*
  * Handles payment transactions using Stripe API with products managed directly in Stripe
  */
 @Service
-@Profile("${AppProfiles.plan} & ${AppLayer.api}")
+@Profile("${AppProfiles.plan} & ${AppProfiles.order} & ${AppLayer.api}")
 class StripeUseCase(
   @param:Value("\${stripe.api-key}") private val apiKey: String,
   @param:Value("\${stripe.webhook-secret}") private val webhookSecret: String

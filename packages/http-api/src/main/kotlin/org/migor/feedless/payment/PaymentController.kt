@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
 
 @Controller
-@Profile("${AppProfiles.repository} & ${AppLayer.api}")
+@Profile("${AppProfiles.repository} & ${AppProfiles.order} & ${AppLayer.api}")
 class PaymentController {
 
   private val log = LoggerFactory.getLogger(PaymentController::class.simpleName)

@@ -17,7 +17,7 @@ import org.springframework.context.annotation.Profile
 import org.springframework.stereotype.Service
 
 @Service
-@Profile("${AppProfiles.plan} & ${AppLayer.service}")
+@Profile("${AppProfiles.plan} & ${AppProfiles.order} & ${AppLayer.service}")
 class OrderUseCaseImpl(
   private val orderRepository: OrderRepository,
 //  private val userRepository: UserRepository,

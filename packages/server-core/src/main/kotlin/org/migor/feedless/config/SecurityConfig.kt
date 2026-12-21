@@ -91,8 +91,8 @@ class SecurityConfig {
   @Autowired(required = false)
   private var httpApiVersionHeaderFilter: HttpApiVersionHeaderFilter? = null
 
-  @Autowired
-  private lateinit var authorizedClientService: OAuth2AuthorizedClientService
+  @Autowired(required = false)
+  private var authorizedClientService: OAuth2AuthorizedClientService? = null
 
   @Autowired
   private lateinit var jwtTokenIssuer: JwtTokenIssuer
@@ -237,7 +237,8 @@ class SecurityConfig {
         val user = resolveUser(oauthToken)
 
         log.info("jwt from user ${user.id}")
-        val client: OAuth2AuthorizedClient = authorizedClientService.loadAuthorizedClient<OAuth2AuthorizedClient>(
+        // sso-only path: the bean exists whenever this handler can run
+        val client: OAuth2AuthorizedClient = authorizedClientService!!.loadAuthorizedClient<OAuth2AuthorizedClient>(
           oauthToken.getAuthorizedClientRegistrationId(),
           oauthToken.getName()
         )!!
